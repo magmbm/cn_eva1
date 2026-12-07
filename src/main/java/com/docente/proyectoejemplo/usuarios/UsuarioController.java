@@ -45,7 +45,7 @@ public class UsuarioController {
     }
 
 
-    @PreAuthorize ("hasAnyRole('Admin', 'Owner')")
+    @PreAuthorize ("hasAnyRole('Admin', 'Owner', 'Vet')")
     @GetMapping (value = "/registrado")
     public ResponseEntity<String> usuarioRegistrado(@RequestHeader("email_usuario") String email) {
         Map<String, String> emailMap= new HashMap<String, String>();

@@ -47,7 +47,7 @@ public class UsuarioController {
 
     @PreAuthorize ("hasAnyRole('Admin', 'Owner')")
     @GetMapping (value = "/registrado")
-    public ResponseEntity<UsuarioRegistradoResponse> usuarioRegistrado(@RequestHeader("email_usuario") String email) {
+    public ResponseEntity<String> usuarioRegistrado(@RequestHeader("email_usuario") String email) {
         Map<String, String> emailMap= new HashMap<String, String>();
         emailMap.put("email_usuario", email);
         String usuarioRegistrado= usuarioLambdaService.invokeCrud("GET", emailMap, null);

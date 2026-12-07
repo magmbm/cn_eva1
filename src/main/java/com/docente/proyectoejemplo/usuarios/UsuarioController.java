@@ -54,8 +54,8 @@ public class UsuarioController {
         System.out.println("Respuesta del invokeCrud REGISTRADO");
         System.out.println(usuarioRegistrado);
         System.out.println(email);
-        UsuarioRegistradoResponse respuesta= new UsuarioRegistradoResponse(Boolean.valueOf(usuarioRegistrado));
-        return ResponseEntity.status(200).body(respuesta);
+        //UsuarioRegistradoResponse respuesta= new UsuarioRegistradoResponse(Boolean.valueOf(usuarioRegistrado));
+        return ResponseEntity.status(200).body(usuarioRegistrado);
     }
 
     @PreAuthorize ("hasAnyRole('Admin', 'Vet', 'Owner')")
